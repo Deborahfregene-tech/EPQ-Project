@@ -5,51 +5,87 @@ if ("scrollRestoration" in history) {
 document.addEventListener("DOMContentLoaded", () => {
   const generateBtn = document.getElementById("generate-btn");
   const userInput = document.getElementById("user-input");
-  const outputArea = document.getElementById("gen-ui-output");
-
-  const IMAGE_OUTPUTS = {
-    "quote breakdown: shylock": "images/shylock-quotes.png",
-    "quotes: macbeth ambition & guilt": "images/macbeth-ambition-quotes.png",
-    "quote sheet: eva smith": "images/eva-smith-quotes.png",
-    "character mindmap: scrooge": "images/scrooge-mindmap.png",
-    "character analysis: the creature": "images/creature-analysis.png",
-    "shylock vs antonio comparison": "images/shylock-antonio-comparison.png",
-    "character profile: lady macbeth": "images/lady-macbeth-profile.png",
-    "plot timeline: hamlet": "images/hamlet-timeline.png",
-    "plot breakdown: 7 commandments": "images/animal-farm-7-commandments.png",
-    "plot summary: a christmas carol": "images/christmas-carol-plot.png",
-    "theme map: frankenstein science vs nature": "images/frankenstein-science-nature.png",
-    "theme map: inspector calls responsibility": "images/inspector-calls-responsibility.png",
-    "theme map: animal farm power & corruption": "images/animal-farm-power-corruption.png",
-    "essay outline: an inspector calls": "images/inspector-calls-essay.png",
-    "essay plan: macbeth supernatural": "images/macbeth-supernatural-essay.png",
-    "revision timetable: macbeth & christmas carol": "images/macbeth-carol-timetable.png",
-  };
 
   if (generateBtn) {
-    generateBtn.addEventListener("click", (event) => {
-      event.preventDefault();
+    generateBtn.addEventListener("click", (e) => {
+      e.preventDefault();
+      handleGenUISearch();
+    });
+  }
 
-      const query = userInput.value.trim().toLowerCase().replace(/[‘’]/g, "'");
-      const imageSrc = IMAGE_OUTPUTS[query];
-
-      if (imageSrc) {
-        outputArea.innerHTML = `
-          <div class="generated-image-container">
-            <img src="${imageSrc}" alt="Generated Revision Resource" class="gen-ui-img" />
-          </div>
-        `;
-        outputArea.scrollIntoView({ behavior: "smooth", block: "start" });
-      } else {
-        outputArea.innerHTML = `
-          <p style="color: var(--crimson-main); font-weight: bold; margin-top: 20px;">
-            Please select or type one of the suggested prompts to generate a learning resource!
-          </p>
-        `;
+  if (userInput) {
+    userInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        handleGenUISearch();
       }
     });
   }
 });
+
+/*
+   GENERATIVE UI ENGINE*/
+async function handleGenUISearch() {
+  const userInput = document.getElementById("user-input");
+  const outputArea = document.getElementById("gen-ui-output");
+
+  if (!userInput || !outputArea) return;
+
+  const query = userInput.value.trim();
+
+  // 1. Guard Against Empty Input
+  if (!query) {
+    outputArea.innerHTML = `
+      <p style="color: #8b0000; font-weight: bold; margin-top: 15px;">
+        ⚠️ Please enter a topic or quote first!
+      </p>`;
+    return;
+  }
+
+  // 2. Render Loading State (Feedback)
+  outputArea.innerHTML = `
+    <div style="text-align: center; margin-top: 20px;">
+      <p style="font-weight: bold; font-size: 1.1rem;">
+        🎨 Generating custom Gen-UI study card for: <em>"${query}"</em>...
+      </p>
+      <div class="loader"></div>
+    </div>
+  `;
+  outputArea.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  try {
+    // 3. Puter AI API  generate  UI
+    const styledPrompt = `GCSE English Literature revision flashcard infographic about ${query}. Strictly focus on context from the set texts: Macbeth, A Christmas Carol, Pride and Prejudice, or The Merchant of Venice. Clean dark theme, high contrast typography, detailed study key points, professional design.`;
+
+    const generatedImg = await puter.ai.txt2img(styledPrompt);
+
+    // 4. Generated UI Elements  into the DOM
+    generatedImg.className = "gen-ui-img";
+    generatedImg.alt = `Generated Revision Card for ${query}`;
+
+    outputArea.innerHTML = `
+      <div class="generated-card-wrapper" style="margin-top: 20px; text-align: center;">
+        <div class="image-container">
+          ${generatedImg.outerHTML}
+        </div>
+        <div style="margin-top: 15px;">
+          <a href="${generatedImg.src}" download="revision-${query.replace(
+      /\s+/g,
+      "-"
+    )}.png" class="tab-btn active" style="text-decoration: none; display: inline-block;">
+            📥 Download Card
+          </a>
+        </div>
+      </div>
+    `;
+  } catch (error) {
+    console.error("Generative UI Error:", error);
+    outputArea.innerHTML = `
+      <p style="color: #8b0000; font-weight: bold; margin-top: 15px;">
+        ❌ Failed to generate Gen-UI card. Check console or network connection.
+      </p>`;
+  }
+}
 
 // Updated openTab function to handle section/heading scrolling
 function openTab(event, tabName, targetId = null) {
@@ -83,129 +119,140 @@ function openTab(event, tabName, targetId = null) {
   }
 }
 
-
 const AVATAR_IMAGES = {
-  neutral: "images/scrooge-neutral.svg",
-  happy: "images/scrooge-happy.svg",
-  angry: "images/scrooge-angry.svg"
+  neutral: "images/scrooge-neutral.png",
+  happy: "images/scrooge-happy.png",
+  angry: "images/scrooge-angry.png",
 };
 
-let currentQuestions = []; 
+let currentQuestions = [];
 let currentQuestionIndex = 0;
 let score = 0;
 let timer = null;
 let timeLeft = 20;
 
 const QUESTION_BANK = [
+  // Macbeth Questions
   {
-    mode: "who-said-it",
-    question: "Who said: 'Vaulting ambition, which o'erleaps itself / And falls on the other'?",
-    options: ["Lady Macbeth", "Macbeth", "Banquo", "Macduff"],
-    correct: "Macbeth"
+    text: "macbeth",
+    question: "Who encourages Macbeth to kill King Duncan?",
+    options: ["Lady Macbeth", "Banquo", "Macduff", "King Duncan"],
+    answer: 0,
+  },
+
+  {
+    text: "macbeth",
+    question:
+      "Which character escapes the murderers sent to kill Banquo and his son?",
+    options: ["Fleance", "Malcolm", "Donalbain", "Macduff"],
+    answer: 0,
   },
   {
-    mode: "who-said-it",
-    question: "Who said: 'Are there no prisons? ... And the Union workhouses?'",
-    options: ["Jacob Marley", "Ebenezer Scrooge", "Bob Cratchit", "Fred"],
-    correct: "Ebenezer Scrooge"
+    text: "macbeth",
+    question: "Which royal house is King Duncan from?",
+    options: ["Scotland", "Wales", "Ireland", "England"],
+    answer: 0,
+  },
+
+  // A Christmas Carol Questions
+  {
+    text: "carol",
+    question: "Who is Scrooge's deceased business partner?",
+    options: ["Jacob Marley", "Bob Cratchit", "Tiny Tim", "Belle"],
+    answer: 0,
   },
   {
-    mode: "who-said-it",
-    question: "Who said: 'If you prick us, do we not bleed? If you tickle us, do we not laugh?'",
-    options: ["Antonio", "Bassanio", "Shylock", "Portia"],
-    correct: "Shylock"
+    text: "carol",
+    question:
+      "What does Scrooge buy for the Cratchit family on Christmas morning?",
+    options: [
+      "The prize turkey",
+      "A goose",
+      "A Christmas pudding",
+      "A brand new stove",
+    ],
+    answer: 0,
   },
   {
-    mode: "who-said-it",
-    question: "Who said: 'We are members of one body. We are responsible for each other.'?",
-    options: ["Mr. Birling", "Inspector Goole", "Sheila Birling", "Eric Birling"],
-    correct: "Inspector Goole"
+    text: "carol",
+    question: "What famous phrase does Tiny Tim say at the end of the novella?",
+    options: [
+      "God bless us, every one!",
+      "Bah, humbug!",
+      "Merry Christmas to all!",
+      "A merry Christmas and a happy new year!",
+    ],
+    answer: 0,
+  },
+
+  // Pride and Prejudice Questions
+  {
+    text: "pride",
+    question: "Who is the owner of Pemberley?",
+    options: ["Mr. Darcy", "Mr. Bingley", "Mr. Wickham", "Mr Collins"],
+    answer: 0,
   },
   {
-    mode: "who-said-it",
-    question: "Who said: 'Beware; for I am fearless, and therefore powerful.'?",
-    options: ["Victor Frankenstein", "The Creature", "Robert Walton", "Henry Clerval"],
-    correct: "The Creature"
+    text: "pride",
+    question: "Which Bennet daughter is the main protagonist of the novel?",
+    options: ["Elizabeth", "Jane", "Lydia", "Mary"],
+    answer: 0,
   },
   {
-    mode: "who-said-it",
-    question: "Who said: 'Four legs good, two legs bad'?",
-    options: ["Napoleon", "Boxer", "Snowball", "The Sheep"],
-    correct: "The Sheep"
+    text: "pride",
+    question: "Who does Lydia Bennet scandalously run away with?",
+    options: ["Mr. Wickham", "Mr. Bingley", "Mr. Collins", "Mr. Darcy"],
+    answer: 0,
+  },
+
+  // Merchant of Venice Questions
+  {
+    text: "merchant",
+    question: "What material is the winning casket made of?",
+    options: ["Lead", "Gold", "Silver", "Bronze"],
+    answer: 0,
   },
   {
-    mode: "theme-fit",
-    question: "Which theme fits: 'Will all great Neptune's ocean wash this blood clean from my hand?'",
-    options: ["Ambition & Power", "Guilt & Conscience", "Fate vs Free Will", "Kingship"],
-    correct: "Guilt & Conscience"
+    text: "merchant",
+    question:
+      "What penalty does Shylock demand if Antonio defaults on the loan?",
+    options: [
+      "A pound of flesh",
+      "All of Antonio's ships",
+      "10000 ducats",
+      "Antonio's freedom",
+    ],
+    answer: 0,
   },
   {
-    mode: "theme-fit",
-    question: "Which theme fits: 'I wear the chain I forged in life... I made it link by link.'",
-    options: ["Social Responsibility", "Isolation", "Family & Joy", "Time & Youth"],
-    correct: "Social Responsibility"
+    text: "merchant",
+    question:
+      "Which casket must suitors select to win Portia's hand in marriage?",
+    options: ["Lead", "Gold", "Silver", "Bronze"],
+    answer: 0,
   },
-  {
-    mode: "theme-fit",
-    question: "Which theme fits: 'I am a Jew. Hath not a Jew eyes? hath not a Jew hands...'",
-    options: ["Prejudice & Discrimination", "Justice & Mercy", "Love & Friendship", "Wealth"],
-    correct: "Prejudice & Discrimination"
-  },
-  {
-    mode: "theme-fit",
-    question: "Which theme fits: 'Burnt her inside out, of course... She was in great agony.'",
-    options: ["Class & Inequality", "Gender Roles", "Generational Divide", "Pride"],
-    correct: "Class & Inequality"
-  },
-  {
-    mode: "theme-fit",
-    question: "Which theme fits: 'Learn from me... how dangerous is the acquirement of knowledge.'",
-    options: ["Nature vs Science", "Dangerous Ambition", "Monstrosity", "Rejection"],
-    correct: "Dangerous Ambition"
-  },
-  {
-    mode: "theme-fit",
-    question: "Which theme fits: 'All animals are equal, but some animals are more equal than others.'",
-    options: ["Totalitarianism & Corruption", "Loyalty & Hard Work", "Religion", "Education"],
-    correct: "Totalitarianism & Corruption"
-  },
-  {
-    mode: "chapter-check",
-    question: "In which Act does Lady Macbeth sleepwalk and try to wash imaginary blood from her hands?",
-    options: ["Act 1", "Act 3", "Act 4", "Act 5"],
-    correct: "Act 5"
-  },
-  {
-    mode: "chapter-check",
-    question: "In which Stave does the Ghost of Christmas Present show Scrooge the Cratchit family?",
-    options: ["Stave 1", "Stave 2", "Stave 3", "Stave 4"],
-    correct: "Stave 3"
-  },
-  {
-    mode: "chapter-check",
-    question: "In which Act does Sheila Birling confess to getting Eva Smith fired from Milwards?",
-    options: ["Act 1", "Act 2", "Act 3", "Epilogue"],
-    correct: "Act 1"
-  },
-  {
-    mode: "chapter-check",
-    question: "In which Act does the famous Courtroom Trial scene take place in The Merchant of Venice?",
-    options: ["Act 2", "Act 3", "Act 4", "Act 5"],
-    correct: "Act 4"
-  },
-  {
-    mode: "chapter-check",
-    question: "In which Volume/Chapter does Victor Frankenstein bring the Creature to life?",
-    options: ["Volume 1, Ch 5", "Volume 2, Ch 2", "Volume 3, Ch 1", "Preface"],
-    correct: "Volume 1, Ch 5"
-  },
-  {
-    mode: "chapter-check",
-    question: "In which Chapter of Animal Farm is Boxer sold to the knacker (horse slaughterer)?",
-    options: ["Chapter 5", "Chapter 7", "Chapter 9", "Chapter 10"],
-    correct: "Chapter 9"
-  }
 ];
+let activeQuestions = [];
+
+function loadQuizQuestions() {
+  const selectedPair = document.getElementById("text-pair-select").value;
+
+  // Filter questions with selected pair
+  activeQuestions = allQuestions.filter((q) => {
+    if (selectedPair === "macbeth-carol")
+      return q.text === "macbeth" || q.text === "carol";
+    if (selectedPair === "macbeth-pride")
+      return q.text === "macbeth" || q.text === "pride";
+    if (selectedPair === "merchant-pride")
+      return q.text === "merchant" || q.text === "pride";
+    if (selectedPair === "merchant-carol")
+      return q.text === "merchant" || q.text === "carol";
+  });
+
+  // Reset quiz UI with the new activeQuestions array
+  renderQuiz();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const startBtn = document.getElementById("start-btn");
   if (startBtn) {
@@ -214,23 +261,41 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 function startGame() {
-  const modeSelect = document.getElementById("mode-select");
-  const selectedMode = modeSelect.value;
+  // 1. Grab the user's selected text pair from the dropdown
+  const pairSelect = document.getElementById("text-pair-select");
+  const selectedPair = pairSelect ? pairSelect.value : "macbeth-carol";
 
-  currentQuestions = QUESTION_BANK.filter(q => q.mode === selectedMode);
+  // 2. Filter QUESTION_BANK to ONLY include questions matching the 2 chosen texts
+  currentQuestions = QUESTION_BANK.filter((q) => {
+    if (selectedPair === "macbeth-carol")
+      return q.text === "macbeth" || q.text === "carol";
+    if (selectedPair === "macbeth-pride")
+      return q.text === "macbeth" || q.text === "pride";
+    if (selectedPair === "merchant-pride")
+      return q.text === "merchant" || q.text === "pride";
+    if (selectedPair === "merchant-carol")
+      return q.text === "merchant" || q.text === "carol";
+    return false;
+  });
 
-  if (currentQuestions.length === 0) {
-    alert("No questions found for this mode!");
+  // 3. Safeguard check
+  if (!currentQuestions || currentQuestions.length === 0) {
+    alert("No questions found !");
     return;
   }
 
+  // 4. Reset game state
   score = 0;
   currentQuestionIndex = 0;
   document.getElementById("score").textContent = score;
 
+  // 5. Reveal quiz card (Fixed syntax error)
   const quizCard = document.getElementById("quiz-card");
-  quizCard.classList.remove("hidden");
+  if (quizCard) {
+    quizCard.classList.remove("hidden");
+  }
 
+  // 6. Start the quiz and avatar cycle
   loadQuestion();
 }
 
@@ -238,17 +303,19 @@ function loadQuestion() {
   updateAvatar("neutral");
 
   const currentQ = currentQuestions[currentQuestionIndex];
-  
+
   document.getElementById("question-text").textContent = currentQ.question;
 
   const optionsContainer = document.getElementById("options-container");
   optionsContainer.innerHTML = "";
 
-  currentQ.options.forEach(optionText => {
+  currentQ.options.forEach((optionText) => {
     const btn = document.createElement("button");
     btn.className = "option-btn";
     btn.textContent = optionText;
-    btn.addEventListener("click", () => handleAnswer(optionText, currentQ.correct));
+    btn.addEventListener("click", () =>
+      handleAnswer(optionText, currentQ.correct)
+    );
     optionsContainer.appendChild(btn);
   });
 
@@ -259,9 +326,17 @@ function handleAnswer(selectedOption, correctAnswer) {
   clearInterval(timer);
 
   const buttons = document.querySelectorAll(".option-btn");
-  buttons.forEach(btn => btn.disabled = true);
+  buttons.forEach((btn) => (btn.disabled = true));
 
-  if (selectedOption === correctAnswer) {
+  const currentQuestion = currentQuestions[currentQuestionIndex];
+  const actualCorrectText = currentQuestion.options[currentQuestion.answer];
+
+  // Works whether selectedOption is passed as the text string OR the index number
+  const isCorrect =
+    selectedOption === actualCorrectText ||
+    Number(selectedOption) === Number(correctAnswer);
+
+  if (isCorrect) {
     score += 10;
     document.getElementById("score").textContent = score;
     updateAvatar("happy");
@@ -277,7 +352,16 @@ function handleAnswer(selectedOption, correctAnswer) {
       endGame();
     }
   }, 1500);
-} 
+
+  setTimeout(() => {
+    currentQuestionIndex++;
+    if (currentQuestionIndex < currentQuestions.length) {
+      loadQuestion();
+    } else {
+      endGame();
+    }
+  }, 1500);
+}
 
 function startTimer() {
   clearInterval(timer);
@@ -291,7 +375,7 @@ function startTimer() {
     if (timeLeft <= 0) {
       clearInterval(timer);
       updateAvatar("angry");
-      
+
       setTimeout(() => {
         currentQuestionIndex++;
         if (currentQuestionIndex < currentQuestions.length) {
@@ -313,7 +397,45 @@ function updateAvatar(state) {
 
 function endGame() {
   clearInterval(timer);
-  document.getElementById("question-text").textContent = `Game Over! Final Score: ${score} points!`;
+  document.getElementById(
+    "question-text"
+  ).textContent = `Game Over! Final Score: ${score} points!`;
   document.getElementById("options-container").innerHTML = "";
   updateAvatar("happy");
 }
+
+document.addEventListener("DOMContentLoaded", () => {
+  const userInput = document.getElementById("user-input");
+  const modal = document.getElementById("learner-modal");
+  const checkbox = document.getElementById("learner-agree-checkbox");
+  const closeBtn = document.getElementById("close-modal-btn");
+
+  // 1. Trigger Modal on First Search Bar Click
+  if (userInput && modal) {
+    userInput.addEventListener("focus", () => {
+      // Check browser storage to see if user has already accepted
+      const hasAccepted = localStorage.getItem("hasAcceptedLearnerStatement");
+
+      if (!hasAccepted) {
+        modal.style.display = "flex"; // Show modal
+        userInput.blur(); // Remove cursor focus from input until modal is completed
+      }
+    });
+  }
+
+  // 2. Enable Continue Button ONLY when Checkbox is Ticked
+  if (checkbox && closeBtn) {
+    checkbox.addEventListener("change", () => {
+      closeBtn.disabled = !checkbox.checked;
+    });
+
+    // 3. Close Modal & Save Agreement State
+    closeBtn.addEventListener("click", () => {
+      if (checkbox.checked) {
+        localStorage.setItem("hasAcceptedLearnerStatement", "true");
+        modal.style.display = "none";
+        userInput.focus(); // Return cursor back to search bar
+      }
+    });
+  }
+});
