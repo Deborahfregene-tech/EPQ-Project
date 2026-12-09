@@ -21,8 +21,9 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="macbeth.html">Macbeth</a></li>
         <li><a href="christmas-carol.html">A Christmas Carol</a></li>
-        <li><a href="inspector.html">An Inspector Calls</a></li>
+        <li><a href="pride-pred.html">Pride and Prejudice</a></li>
         <li><a href="merchant.html">Merchant of Venice</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
       </ul>
     </nav>
 
@@ -113,7 +114,7 @@
 
       <section class="main-content">
         <!-- SUMMARY TAB -->
-        <div id="summary" class="tab-content active">
+        <div id="summary" class="tab-content active page1">
           <p class="section-heading0">Chapter 1: Marley's Ghost</p>
           <p>
             On a freezing Christmas Eve, Ebenezer Scrooge, a bitter and miserly
@@ -180,7 +181,7 @@
         </div>
 
         <!-- CHARACTERS TAB -->
-        <div id="characters" class="tab-content">
+        <div id="characters" class="tab-content page2">
           <div class="characters">
             <p id="scrooge" class="section-heading1">Ebenezer Scrooge</p>
             <p class="section-heading0">Introduction and Symbolic Role</p>
@@ -333,7 +334,7 @@
             Victorian middle and upper classes.
 
             <p <p class="section-heading0">
-              Economic Ideology and Social Context
+              <p clas="section-heading0">Economic Ideology and Social Context</p>
             </p>
             Through Tiny Tim, Dickens directly dismantles Scrooge’s cold
             Malthusian rhetoric from Stave I regarding the "surplus population."
@@ -347,7 +348,7 @@
             that refuses to distribute its wealth fairly.
 
             <p <p class="section-heading0">
-              Christian Symbolism and Moral Impact
+              <p clas="section-heading0"> Christian Symbolism and Moral Impact</p>
             </p>
             Tiny Tim functions as a spiritual anchor within the novella,
             consistently associated with Christian piety, selflessness, and
@@ -361,7 +362,7 @@
             goodwill regardless of earthly hardship.
 
             <p <p class="section-heading0">
-              Catalyst for Scrooge's Transformation
+              <p class="section-heading0">Catalyst for Scrooge's Transformation</p>
             </p>
             Tim acts as the pivotal emotional turning point in Scrooge’s moral
             re-education. When Scrooge asks the Ghost of Christmas Present if
@@ -521,41 +522,33 @@
             </div>
         </div>
 
-     <container class="quiz">
-        <div id="quiz" class="tab-content">
-         <div class="quiz-controls">
-          <label for="mode-select">Select Quiz Type:</label>
-          <select id="mode-select">
-            <option value="who-said-it">Who Said This? (4 Options)</option>
-<option value="theme-fit">What Theme Fits? (4 Options)</option>
-<option value="chapter-check">Which Stave / Chapter? (4 Options)</option>
-</select>
-<button id="start-btn" class="start-btn">Start Game</button>
+<!-- Text Pair Selection Header -->
+<div class="quiz-select-container">
+  <label for="text-pair-select"><strong>Select Your Set Texts:</strong></label>
+  <select id="text-pair-select" class="quiz-dropdown">
+    <option value="macbeth-carol">Macbeth & A Christmas Carol</option>
+    <option value="macbeth-pride">Macbeth & Pride and Prejudice</option>
+    <option value="merchant-pride">Merchant of Venice & Pride and Prejudice</option>
+    <option value="merchant-carol">Merchant of Venice & A Christmas Carol</option>
+  </select>
+  <button id="start-btn" class="start-btn" onclick="startGame()">Start Game</button>
 </div>
 
+<!-- Main Quiz Card (Hidden by default) -->
 <div id="quiz-card" class="quiz-card hidden">
-
   <div class="quiz-header">
-    
-   
-    <div id="character-avatar" class="avatar neutral">😐</div>
-
-   
+    <div id="character-avatar" class="avatar neutral"></div>
     <div class="quiz-meta">
       <div id="timer-display">⏱️ Time Left: <span id="time-left">10</span>s</div>
       <div id="score-display">⭐ Score: <span id="score">0</span></div>
     </div>
-
-    <div id="question-text" class="question-text">
-      Question text will appear here...
-    </div>
-  
-    <div id="options-container" class="options-grid"></div>
-  
   </div>
 
-  </div>
-         </div>
+  <div id="question-text" class="question-text"></div>
+  <div id="options-container" class="options-container"></div>
+</div>
+
+
         </div>
       </container>
       </section>
