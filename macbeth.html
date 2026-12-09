@@ -21,20 +21,587 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="macbeth.html">Macbeth</a></li>
         <li><a href="christmas-carol.html">A Christmas Carol</a></li>
-        <li><a href="inspector.html">An Inspector Calls</a></li>
+        <li><a href="pride-pred.html">Pride and Prejudice</a></li>
         <li><a href="merchant.html">Merchant of Venice</a></li>
       </ul>
     </nav>
 
     <!-- Page Content Container -->
     <main class="text-page-container">
-      <h1>Macbeth Revision Hub</h1>
-      <p>
-        Explore character profiles, quote breakdowns, and essay plans for
-        Macbeth.
-      </p>
+      <h1 class="text-page-heading">Macbeth Revision Hub</h1>
+      <header class="website-header">
+        <div class="tab-buttons">
+          <button class="tab-btn active" onclick="openTab(event, 'summary')">
+            Summary
+          </button>
 
-      <!-- Content Grid or Modules Go Here -->
+          <!-- CHARACTERS DROPDOWN -->
+          <div class="dropdown">
+            <button class="tab-btn" onclick="openTab(event, 'characters')">
+              Characters ▾
+            </button>
+            <div class="dropdown-menu">
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'characters', 'macbeth')"
+                >Macbeth</a
+              >
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'characters', 'lady-macbeth')"
+                >Lady Macbeth</a
+              >
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'characters', 'banquo')"
+                >Banquo</a
+              >
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'characters', 'macduff')"
+                >Macduff</a
+              >
+            </div>
+          </div>
+
+          <!-- THEMES DROPDOWN -->
+          <div class="dropdown">
+            <button class="tab-btn" onclick="openTab(event, 'themes')">
+              Themes ▾
+            </button>
+            <div class="dropdown-menu">
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'themes', 'ambition')"
+                >Unchecked Ambition & Corruption</a
+              >
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'themes', 'supernatural')"
+                >The Supernatural & Fate vs Free Will</a
+              >
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'themes', 'kingship')"
+                >Kingship, Tyranny & Natural Order</a
+              >
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'themes', 'guilt')"
+                >Guilt, Madness & Reality vs Appearance</a
+              >
+            </div>
+          </div>
+
+          <!-- QUOTES DROPDOWN -->
+          <div class="dropdown">
+            <button class="tab-btn" onclick="openTab(event, 'quotes')">
+              Quotes ▾
+            </button>
+            <div class="dropdown-menu">
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'quotes', 'macbeth-quotes')"
+                >Macbeth</a
+              >
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'quotes', 'lady-macbeth-quotes')"
+                >Lady Macbeth</a
+              >
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'quotes', 'witches-quotes')"
+                >Witches & Supernatural</a
+              >
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'quotes', 'royalty-quotes')"
+                >Kingship, Guilt & Order</a
+              >
+            </div>
+          </div>
+
+          <button class="tab-btn" onclick="openTab(event, 'quiz')">Quiz</button>
+        </div>
+      </header>
+
+      <section class="main-content">
+        <!-- SUMMARY TAB -->
+        <div id="summary" class="tab-content active">
+          <p class="section-heading0">
+            Act I: Prophecy, Temptation, and the Plot for Murder
+          </p>
+          <p>
+            Returning victorious from suppressing a traitorous rebellion,
+            Scottish generals Macbeth and Banquo encounter Three Witches on a
+            stormy heath. The Witches hail Macbeth as Thane of Glamis, Thane of
+            Cawdor, and future King of Scotland, while prophesying that Banquo
+            will father a line of kings. Moments later, King Duncan’s messengers
+            arrive to bestow the title Thane of Cawdor upon Macbeth, confirming
+            the first prophecy. Overcome by vaulting ambition, Macbeth writes to
+            Lady Macbeth. She fears her husband is "too full o' th' milk of
+            human kindness" and calls upon dark spirits to unsex her, persuading
+            him to murder Duncan while he sleeps as a guest at their castle in
+            Inverness.
+          </p>
+
+          <p class="section-heading0">
+            Act II: Regicide, Chaos, and the Seizure of the Crown
+          </p>
+          <p>
+            Tormented by hallucinations, Macbeth sees a dagger leading him
+            toward Duncan’s chamber. He commits the regicide, but returns
+            paralyzed with terror and clutching the bloody daggers. Lady Macbeth
+            sharply rebukes his cowardice, taking the weapons to smear the
+            sleeping grooms with blood to frame them. Macduff discovers the
+            murdered King the following morning, causing widespread panic.
+            Macbeth quickly slays the guards to conceal his crime, claiming he
+            acted out of grief-stricken rage. Duncan’s sons, Malcolm and
+            Donalbain, flee to England and Ireland fearing assassination,
+            allowing Macbeth to seize the crown at Scone.
+          </p>
+
+          <p class="section-heading0">
+            Act III: Tyranny, Banquo’s Murder, and the Banquet Ghost
+          </p>
+          <p>
+            Consuming anxiety over the Witches’ prophecy regarding Banquo’s
+            descendants drives King Macbeth into paranoid madness. Without
+            consulting Lady Macbeth, he hires assassins to murder Banquo and his
+            son Fleance. Banquo is killed, but Fleance escapes into the night.
+            At a royal banquet celebrating his coronation, Macbeth is confronted
+            by the bloody ghost of Banquo, visible only to him. His erratic
+            outbursts ruin the feast, forcing Lady Macbeth to dismiss the lords.
+            Suspicion grows among the Scottish nobility, and Macduff travels to
+            England to join forces with Malcolm.
+          </p>
+
+          <p class="section-heading0">
+            Act IV: Dark Apparitions and the Slaughter of the Innocent
+          </p>
+          <p>
+            Desperate to secure his throne, Macbeth seeks out the Witches. They
+            summon apparitions that offer false security: to beware Macduff,
+            that "none of woman born shall harm Macbeth," and that he will never
+            be vanquished until Birnam Wood moves to High Dunsinane Hill.
+            Misinterpreting these riddles as a guarantee of invincibility,
+            Macbeth reacts ruthlessly to Macduff’s flight by ordering the brutal
+            massacre of Macduff’s wife, children, and servants. In England, a
+            grief-stricken Macduff vows personal vengeance and unites with
+            Prince Malcolm’s allied army to invade Scotland.
+          </p>
+
+          <p class="section-heading0">
+            Act V: Madness, Birnam Wood, and Retribution
+          </p>
+          <p>
+            Lady Macbeth is broken by overwhelming guilt, sleepwalking through
+            Dunsinane Castle attempting to wash imaginary bloodstains from her
+            hands ("Out, damned spot!"). She dies offstage, likely by suicide.
+            As Malcolm’s army advances, they camouflage themselves with branches
+            cut from Birnam Wood, fulfilling the prophecy. Macbeth fights with
+            desperate ferocity until confronted by Macduff, who reveals he was
+            born via Cesarean section—"untimely ripped" from his mother's
+            womb—and thus not naturally born of woman. Macduff slays Macbeth in
+            battle and present his severed head to Malcolm, restoring the
+            rightful bloodline to the throne.
+          </p>
+        </div>
+
+        <!-- CHARACTERS TAB -->
+        <div id="characters" class="tab-content">
+          <div class="characters">
+            <p id="macbeth" class="section-heading1">Macbeth</p>
+            <p class="section-heading0">Heroic Warrior to Tragic Antihero</p>
+            <p>
+              Macbeth begins the play as the praised Thane of Glamis, celebrated
+              for his savage bravery in defense of King Duncan ("brave Macbeth -
+              well he deserves that name"). His fatal flaw (<em>hamartia</em>)
+              is "vaulting ambition," which, when fueled by the Witches'
+              prophecies and Lady Macbeth's psychological manipulation,
+              overwhelms his moral conscience.
+            </p>
+
+            <p class="section-heading0">Psychological Descent into Tyranny</p>
+            <p>
+              Macbeth’s trajectory is defined by a progressive loss of humanity.
+              After committing regicide, he experiences immediate existential
+              terror and guilt. To maintain his power, he spirals from a
+              hesitant murderer into a ruthless, paranoid tyrant who acts
+              without hesitation, ordering the execution of Banquo and Macduff's
+              entire family.
+            </p>
+
+            <p class="section-heading0">Despair and Final Defiance</p>
+            <p>
+              By Act V, Macbeth is trapped in profound nihilism, viewing life as
+              "a tale told by an idiot, full of sound and fury, signifying
+              nothing." Despite realizing the Witches manipulated him with
+              equivocation, he refuses to surrender, dying with sword in hand in
+              a final display of martial pride.
+            </p>
+          </div>
+
+          <div class="characters">
+            <p id="lady-macbeth" class="section-heading1">Lady Macbeth</p>
+            <p class="section-heading0">
+              Catalyst and Subversion of Gender Roles
+            </p>
+            <p>
+              Lady Macbeth is one of Shakespeare's most terrifyingly resolute
+              characters. Challenging Jacobean expectations of submissive
+              femininity, she calls upon demonic spirits to "unsex" her,
+              stripping away her maternal instincts to fill her with "direst
+              cruelty." She acts as the primary strategist behind King Duncan's
+              murder.
+            </p>
+
+            <p class="section-heading0">Manipulation and Authority</p>
+            <p>
+              She controls her husband by repeatedly attacking his masculinity
+              ("When you durst do it, then you were a man"). She exhibits total
+              emotional coldness immediately after the murder, assuring him that
+              "a little water clears us of this deed."
+            </p>
+
+            <p class="section-heading0">Psychological Collapse</p>
+            <p>
+              Her ruthless facade collapses under the weight of suppressed
+              guilt. Separated from Macbeth as he becomes self-sufficient in his
+              tyranny, her subconscious mind breaks down. Her sleepwalking in
+              Act V reveals a mind haunted by the smell and stain of blood,
+              leading directly to her tragic self-destruction.
+            </p>
+          </div>
+
+          <div class="characters">
+            <p id="banquo" class="section-heading1">Banquo</p>
+            <p class="section-heading0">Moral Foil to Macbeth</p>
+            <p>
+              Banquo is a brave general who receives prophecies alongside
+              Macbeth. Unlike Macbeth, Banquo represents moral restraint and
+              wisdom. He recognizes that supernatural entities often tell
+              partial truths to lead humans to ruin ("instruments of darkness
+              tell us truths... to betray 's in deepest consequence").
+            </p>
+
+            <p class="section-heading0">Martyrdom and Royal Legacy</p>
+            <p>
+              Although Banquo wrestles with ambitious thoughts about his own
+              lineage, he refuses to compromise his honor or act dishonestly.
+              His murder by Macbeth highlights Macbeth’s total corruption.
+              Banquo’s ghost returns to haunt Macbeth, symbolizing both
+              Macbeth's guilt and the inevitable fulfillment of Banquo’s royal
+              lineage (traditionally tied to King James I).
+            </p>
+          </div>
+
+          <div class="characters">
+            <p id="macduff" class="section-heading1">Macduff</p>
+            <p class="section-heading0">
+              The Avenger and Symbol of Moral Justice
+            </p>
+            <p>
+              Macduff, the Thane of Fife, serves as Macbeth’s primary antagonist
+              and ultimate judge. From the moment he discovers Duncan's body, he
+              remains suspicious of Macbeth, refusing to attend Macbeth's
+              coronation or banquet.
+            </p>
+
+            <p class="section-heading0">Emotional Depth and Heroism</p>
+            <p>
+              When informed of the brutal slaughter of his wife and children,
+              Macduff rejects Malcolm's advice to immediately seek revenge like
+              a man, stating he must first "feel it as a man." This balances his
+              heroic warrior nature with deep capacity for human love and grief.
+            </p>
+
+            <p class="section-heading0">Fulfiller of Fate</p>
+            <p>
+              Exempt from the Witches' loophole due to his C-section birth,
+              Macduff slays the tyrant Macbeth in single combat, successfully
+              restoring legitimate royal order to Scotland.
+            </p>
+          </div>
+        </div>
+
+        <!-- THEMES TAB -->
+        <div id="themes" class="tab-content">
+          <div class="themes">
+            <div id="ambition">
+              <p class="section-heading1">Unchecked Ambition & Corruption</p>
+              <p>
+                Ambition is the central driving force of <em>Macbeth</em>.
+                Shakespeare demonstrates that when ambition unchecked by moral
+                compass or integrity takes root, it acts as a destructive force
+                that ruins the individual and corrupts the state. Macbeth
+                recognizes that his "vaulting ambition... o'erleaps itself," yet
+                he allows it to dictate his actions. Once the first crime is
+                committed to fulfill his desire for power, ambition transforms
+                into paranoia, driving a cycle of violence to maintain the
+                throne.
+              </p>
+            </div>
+
+            <div id="supernatural">
+              <p class="section-heading1">
+                The Supernatural & Fate vs Free Will
+              </p>
+              <p>
+                The play is saturated with atmospheric supernatural elements,
+                including the Three Witches, apparitions, dagger visions, and
+                Banquo's ghost. Shakespeare explores whether the Witches control
+                human destiny or merely ignite pre-existing desires within human
+                hearts. While the Witches offer tempting prophecies, Macbeth
+                exercises his own free will to act on them, demonstrating that
+                evil thrives when human choices align with demonic temptation.
+              </p>
+            </div>
+
+            <div id="kingship">
+              <p class="section-heading1">Kingship, Tyranny & Natural Order</p>
+              <p>
+                Shakespeare contrasts legitimate, divine kingship (represented
+                by King Duncan and later Prince Malcolm) with illegitimate
+                tyranny (represented by Macbeth). Under Jacobean belief in the
+                Divine Right of Kings and the Great Chain of Being, regicide is
+                a direct crime against God. Duncan's murder triggers unnatural
+                cosmic disruptions—horses eat each other, darkness covers the
+                sun during the day, and earthquakes shake the land—symbolizing
+                how political violence fractures the natural order. Shakespeare
+                explores the contrast between legitimate, God-sanctioned rule
+                and illegitimate, self-serving power. King Duncan embodies the
+                Jacobean ideal of kingship—generous, nurturing, and bound to the
+                divine right of kings. When Macbeth murders him, he commits
+                regicide, violating the Great Chain of Being and shattering the
+                natural order. This sin manifests through cosmic and
+                environmental chaos, where the sun fails to rise and horses turn
+                to devour one another. Under Macbeth’s tyrannical rule, power is
+                maintained purely through terror and paranoia, transforming
+                Scotland into a suffering, bleeding body. The ultimate
+                restoration of order comes through Malcolm, who represents
+                righteous, divinely ordained kingship capable of healing the
+                realm.
+              </p>
+            </div>
+
+            <div id="guilt">
+              <p class="section-heading1">
+                Guilt, Madness & Reality vs Appearance
+              </p>
+              <p>
+                Guilt manifests in physical and psychological torment throughout
+                the play. Macbeth suffers from sleeplessness ("Macbeth does
+                murder sleep") and terrifying visual hallucinations, while Lady
+                Macbeth's suppressed guilt destroys her sanity, driving her to
+                sleepwalk and repeatedly wash her hands. Associated with this is
+                the theme of deceit and appearance versus reality ("Fair is
+                foul, and foul is fair"), where characters hide treacherous
+                motives behind welcoming faces ("Look like the innocent flower,
+                but be the serpent under't").
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUOTES TAB -->
+        <div id="quotes" class="tab-content">
+          <div id="macbeth-quotes">
+            <p class="section-heading1">Macbeth Quotes</p>
+            <p>
+              <strong
+                >"I have no spur to prick the sides of my intent, but only
+                vaulting ambition, which o'erleaps itself and falls on th'
+                other."</strong
+              >
+              — Macbeth (Act 1, Scene 7)
+            </p>
+            <p>
+              <strong
+                >"Is this a dagger which I see before me, the handle toward my
+                hand?"</strong
+              >
+              — Macbeth (Act 2, Scene 1)
+            </p>
+            <p>
+              <strong
+                >"Will all great Neptune's ocean wash this blood clean from my
+                hand? No..."</strong
+              >
+              — Macbeth (Act 2, Scene 2)
+            </p>
+            <p>
+              <strong
+                >"I am in blood stepped in so far that, should I wade no more,
+                returning were as tedious as go o'er."</strong
+              >
+              — Macbeth (Act 3, Scene 4)
+            </p>
+            <p>
+              <strong
+                >"Life's but a walking shadow, a poor player that struts and
+                frets his hour upon the stage and then is heard no
+                more."</strong
+              >
+              — Macbeth (Act 5, Scene 5)
+            </p>
+          </div>
+
+          <div id="lady-macbeth-quotes">
+            <p class="section-heading1">Lady Macbeth Quotes</p>
+            <p>
+              <strong
+                >"Yet do I fear thy nature; it is too full o' th' milk of human
+                kindness to catch the nearest way."</strong
+              >
+              — Lady Macbeth (Act 1, Scene 5)
+            </p>
+            <p>
+              <strong
+                >"Come, you spirits that tend on mortal thoughts, unsex me here,
+                and fill me from the crown to the toe top-full of direst
+                cruelty!"</strong
+              >
+              — Lady Macbeth (Act 1, Scene 5)
+            </p>
+            <p>
+              <strong
+                >"Look like the innocent flower, but be the serpent under
+                't."</strong
+              >
+              — Lady Macbeth (Act 1, Scene 5)
+            </p>
+            <p>
+              <strong
+                >"A little water clears us of this deed. How easy is it,
+                then!"</strong
+              >
+              — Lady Macbeth (Act 2, Scene 2)
+            </p>
+            <p>
+              <strong
+                >"Out, damned spot! Out, I say! ... All the perfumes of Arabia
+                will not sweeten this little hand."</strong
+              >
+              — Lady Macbeth (Act 5, Scene 1)
+            </p>
+          </div>
+
+          <div id="witches-quotes">
+            <p class="section-heading1">The Witches & Supernatural Quotes</p>
+            <p>
+              <strong
+                >"Fair is foul, and foul is fair: Hover through the fog and
+                filthy air."</strong
+              >
+              — The Witches (Act 1, Scene 1)
+            </p>
+            <p>
+              <strong
+                >"Double, double toil and trouble; Fire burn, and cauldron
+                bubble."</strong
+              >
+              — The Witches (Act 4, Scene 1)
+            </p>
+            <p>
+              <strong
+                >"By the pricking of my thumbs, something wicked this way
+                comes."</strong
+              >
+              — Second Witch (Act 4, Scene 1)
+            </p>
+            <p>
+              <strong
+                >"And oftentimes, to win us to our harm, the instruments of
+                darkness tell us truths, win us with honest trifles, to betray's
+                in deepest consequence."</strong
+              >
+              — Banquo (Act 1, Scene 3)
+            </p>
+          </div>
+
+          <div id="royalty-quotes">
+            <p class="section-heading1">Kingship, Guilt & Order Quotes</p>
+            <p>
+              <strong
+                >"There's no art to find the mind's construction in the
+                face."</strong
+              >
+              — King Duncan (Act 1, Scene 4)
+            </p>
+            <p>
+              <strong
+                >"Thou hast it now: King, Cawdor, Glamis, all, as the weird
+                women promised, and I fear thou play'dst most foully
+                for't."</strong
+              >
+              — Banquo (Act 3, Scene 1)
+            </p>
+            <p>
+              <strong
+                >"Methought I heard a voice cry 'Sleep no more! Macbeth does
+                murder sleep'."</strong
+              >
+              — Macbeth (Act 2, Scene 2)
+            </p>
+            <p>
+              <strong
+                >"He has no children. All my pretty ones? Did you say all? O
+                hell-kite! All?"</strong
+              >
+              — Macduff (Act 4, Scene 3)
+            </p>
+            <p>
+              <strong>"This dead butcher and his fiend-like queen..."</strong> —
+              Prince Malcolm (Act 5, Scene 8)
+            </p>
+          </div>
+        </div>
+
+        <!-- QUIZ TAB -->
+        <div id="quiz" class="tab-content">
+          <!-- Text Pair Selection Header -->
+          <div class="quiz-select-container">
+            <label for="text-pair-select"
+              ><strong>Select Your Set Texts:</strong></label
+            >
+            <select id="text-pair-select" class="quiz-dropdown">
+              <option value="macbeth-carol">Macbeth & A Christmas Carol</option>
+              <option value="macbeth-pride">
+                Macbeth & Pride and Prejudice
+              </option>
+              <option value="merchant-pride">
+                Merchant of Venice & Pride and Prejudice
+              </option>
+              <option value="merchant-carol">
+                Merchant of Venice & A Christmas Carol
+              </option>
+            </select>
+            <button id="start-btn" class="start-btn" onclick="startGame()">
+              Start Game
+            </button>
+          </div>
+
+          <!-- Main Quiz Card (Hidden by default) -->
+          <div id="quiz-card" class="quiz-card hidden">
+            <div class="quiz-header">
+              <div id="character-avatar" class="avatar neutral"></div>
+              <div class="quiz-meta">
+                <div id="timer-display">
+                  ⏱️ Time Left: <span id="time-left">10</span>s
+                </div>
+                <div id="score-display">
+                  ⭐ Score: <span id="score">0</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="question-text" class="question-text"></div>
+            <div id="options-container" class="options-container"></div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <script src="script.js"></script>
