@@ -1,3 +1,4 @@
+<!--header information-->
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -7,24 +8,28 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <script src="https://js.puter.com/v2/"></script>
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@600;700&display=swap"
       rel="stylesheet"
     />
-
     <link rel="stylesheet" href="styles.css" />
   </head>
+
   <body>
+    <!--top naviagtion bar-->
     <nav class="navbar">
       <ul class="nav-links">
         <li><a href="index.html">Home</a></li>
         <li><a href="macbeth.html">Macbeth</a></li>
         <li><a href="christmas-carol.html">A Christmas Carol</a></li>
-        <li><a href="inspector.html">An Inspector Calls</a></li>
+        <li><a href="pride-pred.html">Pride and Prejudice</a></li>
         <li><a href="merchant.html">Merchant of Venice</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
       </ul>
     </nav>
     <header>
+      <!--logo and title-->
       <div class="logo-container">
         <h1 class="heading">StudyCool</h1>
         <img
@@ -36,62 +41,74 @@
       <p class="slogan">Studying makes you Cooler !</p>
     </header>
 
+    <!--prompt list-->
     <div class="top-row-container">
-      <div class="gen-ui-list">
-        <h3>Copy and Paste these prompts into the search bar !</h3>
-        <p>
-          Copy and Paste any of the prompts you need to revise to generate a
-          helpful revision source !
-        </p>
-
-        <p class="title-gen-ui">Macbeth</p>
-        <p>Quotes: Macbeth ambition & guilt</p>
-        <p>Character profile: Lady Macbeth</p>
-        <p>Essay plan: Macbeth supernatural</p>
-
-        <p class="title-gen-ui">A Christmas Carol</p>
-        <p>Character mindmap: Scrooge</p>
-        <p>Plot summary: A Christmas Carol</p>
-
-        <p class="title-gen-ui">An Inspector Calls</p>
-        <p>Quote sheet: Eva Smith</p>
-        <p>Theme map: Inspector Calls responsibility</p>
-        <p>Essay outline: An Inspector Calls</p>
-
-        <p class="title-gen-ui">The Merchant of Venice</p>
-        <p>Quote breakdown: Shylock</p>
-        <p>Shylock vs Antonio comparison</p>
-
-        <p class="title-gen-ui">Revision Resources & Timetables</p>
-        <p>Revision timetable: Macbeth & Christmas Carol</p>
-      </div>
-
       <div class="search-column">
         <p class="gen-ui-ask">Ask Ms. Study Anything !</p>
 
-        <div class="search-bar">
-          <input
-            type="text"
-            id="user-input"
-            list="prompt-suggestions"
-            placeholder="Quotes: Macbeth ambition & guilt"
-          />
-          <button id="generate-btn" class="generate" type="button">
-            Generate
-          </button>
+        <section class="gen-ui-container">
+          <h2>Generate GCSE English Revision Flashcards</h2>
+          
+          <div class="search-box">
+            <input type="text" id="user-input" placeholder="e.g., Macbeth ambition, Scrooge guilt, Inspector Goole responsibility..." />
+            <button id="generate-btn">Generate Revision Card</button>
+          </div>
+        
+          <!-- Dynamic Container for Generative UI Output -->
+          <div id="gen-ui-output"></div>
+        </section>
+        <div class="search-bar-help">
+          <p class="section-heading1">
+            Suggested Prompts </p>
+    Don’t be scared of longer prompts, the more detail the better! These are some examples of what you could type in to get help.
+    
+    <p class="section-heading0"> Struggling with Quotes ?</p>
+    Give me a guide on key quotations from Act 1 Scene 1 in Macbeth
+    
+    <p class="section-heading0">Struggling with time management ?</p>
+    Create me a revision timetable for this week, from 4 - 8pm on Monday, and Wednesday evenings: I am studying Macbeth and Pride and Prejudice 
+    
+    <p class="section-heading0"> Struggling with themes ?</p>
+    Give me a key themes breakdown on A Christmas Carol focus on the character of Scrooge
+    
+    <p class="section-heading0">Struggling with exam technique ? </p>
+    Consider the  GCSE English Literature AQA specification for paper 1, break down the Merchant of venice courtroom scene in this way 
+    
+          </p>
         </div>
-
-        <div id="gen-ui-output"></div>
-      </div>
     </div>
+   
+   <!-- Learner Statement Modal -->
+  <div id="learner-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content">
+     <h3>Before using Ms. Study</h3>
+      <p class="modal-intro">
+        Before generating your GCSE Literature revision cards, please review these quick usage guidelines:
+      </p>
+      
+      <ul class="modal-instructions">
+       <li><strong>Puter.js Account:</strong> When you first type in a prompt, a Puter popup will ask you to sign in, do so with your school email. This grants free, secure access to AI image generation.</li>
+      <li><strong>Specific Prompts:</strong> Type a clear literary theme, character, or quote (e.g., <em>"Macbeth ambition"</em>, <em>"Scrooge guilt"</em>, <em>"Inspector Goole responsibility"</em>).</li>
+       <li><strong>Safety & Usage:</strong> This tool uses backend moderation filters. Prompt must remain educational and relevant to GCSE English Literature.</li>
+     </ul>
+
+     <div class="modal-checkbox-container">
+       <input type="checkbox" id="learner-agree-checkbox" />
+       <label for="learner-agree-checkbox">I have read the guidelines and agree to use this AI tool responsibly.</label>
+     </div>
+
+     <button id="close-modal-btn" disabled>I Understand & Continue</button>
+   </div>
+ </div>
     <section class="selection-section">
+      <!--bottom section-->
       <h2 class="revsie-ask">What would you like to revise ?</h2>
 
       <div class="text-grid">
         <a href="macbeth.html" class="text-card">Macbeth</a>
         <a href="merchant.html" class="text-card">Merchant of Venice</a>
         <a href="christmas-carol.html" class="text-card">A Christmas Carol</a>
-        <a href="inspector.html" class="text-card">An Inspector Calls</a>
+        <a href="pride-pred.html" class="text-card">Pride and Prejudice</a>
       </div>
     </section>
 
