@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Macbeth Revision | StudyCool</title>
+    <title>The Merchant of Venice Revision | StudyCool</title>
 
     <!-- Google Fonts & Stylesheet -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -21,20 +21,453 @@
         <li><a href="index.html">Home</a></li>
         <li><a href="macbeth.html">Macbeth</a></li>
         <li><a href="christmas-carol.html">A Christmas Carol</a></li>
-        <li><a href="inspector.html">An Inspector Calls</a></li>
+        <li><a href="pride-pred.html">Pride and Prejudice</a></li>
         <li><a href="merchant.html">Merchant of Venice</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
       </ul>
     </nav>
 
     <!-- Page Content Container -->
     <main class="text-page-container">
-      <h1>A Merchant Of Venice</h1>
-      <p>
-        Explore character profiles, quote breakdowns, and essay plans for A
-        Merchant of Venice.
-      </p>
+      <h1 class="text-page-heading">The Merchant of Venice Revision Hub</h1>
+      <header class="website-header">
+        <div class="tab-buttons">
+          <button class="tab-btn active" onclick="openTab(event, 'summary')">
+            Summary
+          </button>
 
-      <!-- Content Grid or Modules Go Here -->
+          <!-- CHARACTERS DROPDOWN -->
+          <div class="dropdown">
+            <button class="tab-btn" onclick="openTab(event, 'characters')">
+              Characters ▾
+            </button>
+            <div class="dropdown-menu">
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'characters', 'shylock')"
+                >Shylock</a
+              >
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'characters', 'portia')"
+                >Portia</a
+              >
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'characters', 'antonio')"
+                >Antonio</a
+              >
+            </div>
+          </div>
+
+          <!-- THEMES DROPDOWN -->
+          <div class="dropdown">
+            <button class="tab-btn" onclick="openTab(event, 'themes')">
+              Themes ▾
+            </button>
+            <div class="dropdown-menu">
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'themes', 'justice')"
+                >Justice vs Mercy</a
+              >
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'themes', 'prejudice')"
+                >Prejudice & Intolerance</a
+              >
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'themes', 'greed')"
+                >Wealth, Greed & Value</a
+              >
+            </div>
+          </div>
+
+          <!-- QUOTES DROPDOWN -->
+          <div class="dropdown">
+            <button class="tab-btn" onclick="openTab(event, 'quotes')">
+              Quotes ▾
+            </button>
+            <div class="dropdown-menu">
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'quotes', 'shylock-quotes')"
+                >Shylock</a
+              >
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'quotes', 'portia-quotes')"
+                >Portia</a
+              >
+              <a
+                href="javascript:void(0)"
+                onclick="openTab(event, 'quotes', 'antonio-quotes')"
+                >Antonio & Others</a
+              >
+            </div>
+          </div>
+
+          <button class="tab-btn" onclick="openTab(event, 'quiz')">Quiz</button>
+        </div>
+      </header>
+
+      <section class="main-content">
+        <!-- SUMMARY TAB -->
+        <div id="summary" class="tab-content active">
+          <p class="section-heading0">Acts I & II: The Bond and the Caskets</p>
+          <p>
+            In Venice, young Bassanio seeks financial backing to court Portia, a
+            wealthy heiress residing in Belmont. His noble friend, the merchant
+            Antonio, offers his credit despite his fortunes being tied up in
+            merchant ships at sea. They borrow 3,000 ducats from Shylock, a
+            Jewish moneylender. Fuelled by revenge over Antonio's past
+            antisemitic abuse, Shylock demands an unusual bond condition: a
+            pound of Antonio's flesh if the debt is defaulted. Meanwhile, in
+            Belmont, suitors attempt to solve Portia's late father's casket
+            test, where choosing the correct casket (lead) grants her hand in
+            marriage.
+          </p>
+
+          <p class="section-heading0">
+            Act III: Betrayal, Suitors, and Default
+          </p>
+          <p>
+            Shylock's grief and anger intensify when his daughter, Jessica,
+            elopes with Lorenzo, a Christian, taking much of his money and
+            family heirlooms. News arrives that Antonio's ships have been lost
+            at sea, leaving him unable to repay the loan. In Belmont, Bassanio
+            rejects the gold and silver caskets, wisely choosing the lead casket
+            to win Portia's hand. Their joy is swiftly interrupted by news of
+            Antonio's arrest in Venice, prompting Bassanio to rush to his
+            friend's aid while Portia secretly hatches a rescue plan.
+          </p>
+
+          <p class="section-heading0">
+            Acts IV & V: The Trial and Resolution in Belmont
+          </p>
+          <p>
+            The court convenes in Venice before the Duke. Portia disguises
+            herself as a young legal scholar, "Balthazar," alongside Nerissa
+            disguised as a clerk. Portia delivers her famous plea for mercy, but
+            Shylock insists on exact legal justice and his pound of flesh.
+            Portia agrees to the bond, but turns Venice's strict laws against
+            Shylock: he may take the flesh, but if he spills a single drop of
+            Christian blood, his land and goods will be confiscated. Defeated,
+            Shylock is stripped of his possessions and forced to convert to
+            Christianity. The characters return to Belmont, where the disguise
+            prank regarding the rings is revealed, restoring harmony to the
+            lovers.
+          </p>
+        </div>
+
+        <!-- CHARACTERS TAB -->
+        <div id="characters" class="tab-content">
+          <div class="characters">
+            <p id="shylock" class="section-heading1">Shylock</p>
+            <p class="section-heading0">Complex Antagonist and Victim</p>
+            <p>
+              Shylock is a Jewish moneylender in Venice who serves as the play’s
+              primary antagonist, yet remains a deeply complex and tragic
+              figure. Alienated and routinely subjected to systemic antisemitic
+              abuse by Venetian Christians like Antonio, his bitterness grows
+              out of severe personal and cultural persecution. He operates on
+              the margins of a commercial society that fundamentally relies on
+              his financial capital while simultaneously despising his faith and
+              profession. His hostility is not an innate character flaw, but a
+              direct psychological byproduct of structural oppression, social
+              ostracization, and the betrayal of his daughter, Jessica, who
+              abandons his household and steals his ancestral heirlooms.
+            </p>
+
+            <p class="section-heading0">Motive of Vengeance</p>
+            <p>
+              When Antonio defaults on his loan, Shylock views the bond as an
+              opportunity for revenge rather than monetary profit. His famous
+              "Hath not a Jew eyes?" speech humanizes him, arguing that his
+              desire for revenge is a direct result of the cruelty taught to him
+              by Christians.
+            </p>
+
+            <p class="section-heading0">Tragic Downfall</p>
+            <p>
+              Ultimately undone by his uncompromising insistence on legal
+              literalism during the trial scene, Shylock is forced to give up
+              his wealth, his faith, and his identity—leaving him broken,
+              alienated, and completely stripped of agency. When Portia turns
+              the strict letter of Venetian law against him, Shylock is trapped
+              by the very legalism he relied upon. His forced conversion to
+              Christianity represents the ultimate psychological and spiritual
+              destruction of his character, rendering him a tragic victim of
+              state-sanctioned intolerance and leaving his voice completely
+              silenced for the remainder of the play.
+            </p>
+          </div>
+
+          <div class="characters">
+            <p id="portia" class="section-heading1">Portia</p>
+            <p class="section-heading0">Wealthy Heiress and Strategic Leader</p>
+            <p>
+              Portia is a intelligent, quick-witted heiress from Belmont. Bound
+              initially by the patriarchal mandate of her deceased father's
+              casket test, she proves herself to be exceptionally resourceful
+              and manipulative within societal constraints.
+            </p>
+
+            <p class="section-heading0">
+              Legal Expertise and Master of Disguise
+            </p>
+            <p>
+              Disguising herself as the lawyer Balthazar, Portia takes control
+              of the Venetian courtroom. Her "quality of mercy" monologue
+              showcases her intellect, and her clever interpretation of Venetian
+              law saves Antonio while completely dismantling Shylock's case. By
+              exploiting a legal loophole regarding the shedding of blood and
+              the conspiracy of an a lien against a citizen, she demonstrates a
+              far superior grasp of Venetian jurisprudence than the Duke or
+              Antonio. She effectively transitions from a passive heiress to the
+              supreme arbiter of justice, commanding the public sphere of Venice
+              with unmatched authority.
+            </p>
+
+            <p class="section-heading0">Moral Ambiguity</p>
+            <p>
+              While celebrated for her intellect, Portia also displays the
+              prejudices of Venetian society through her treatment of her
+              foreign suitors and her ruthless stripping of Shylock’s rights,
+              illustrating the play's underlying hypocrisies.
+            </p>
+          </div>
+
+          <div class="characters">
+            <p id="antonio" class="section-heading1">Antonio</p>
+            <p class="section-heading0">The Merchant and Melancholic Friend</p>
+            <p>
+              Antonio is the titular merchant of Venice whose unexplained
+              melancholy opens the play
+              <strong>("In sooth, I know not why I am so sad").</strong>
+              Devoted to Bassanio, Antonio risks his life by signing Shylock’s
+              deadly bond to finance his friend's courtship. His deep emotional
+              fixation on Bassanio has led many scholars to interpret his sorrow
+              as an unrequited homoerotic longing, creating a sense of isolation
+              as Bassanio prepares to enter a heterosexual marriage. His
+              willingness to pledge his own flesh demonstrates an extreme,
+              martyr-like devotion that borders on a self-destructive desire for
+              sacrifice.
+            </p>
+
+            <p class="section-heading0">Hypocrisy and Intolerance</p>
+            <p>
+              Despite being viewed as honorable and noble by his Christian
+              peers, Antonio displays cruel antisemitism towards Shylock, having
+              spat upon him and insulted his trade. He shows no remorse for his
+              actions when confronted in court. Antonio represents the inherent
+              contradictions of the Venetian elite: an overtly pious, generous
+              friend to fellow Christians who simultaneously feels entirely
+              justified in dehumanizing non-Christians. Even when Shylock
+              confronts him with his past abuse, Antonio proudly asserts that he
+              is likely to spit on and spurn him again.
+            </p>
+
+            <p class="section-heading0">Resolution and Solitude</p>
+            <p>
+              Although his merchant ships safely return in Act V and his life is
+              saved, Antonio remains a solitary figure at the end of the play as
+              all other major characters pair off in romantic union.
+            </p>
+          </div>
+        </div>
+
+        <!-- THEMES TAB -->
+        <div id="themes" class="tab-content">
+          <div class="themes">
+            <div id="justice">
+              <p class="section-heading1">Justice vs Mercy</p>
+              <p>
+                Shakespeare explores the tension between legalism and moral
+                righteousness through the contrasting values of Venice and
+                Belmont. In Venice, law is absolute and commercial stability
+                relies on strict contract enforcement. Shylock exploits this
+                rigid system to demand his contractually guaranteed
+                <strong>"pound of flesh."</strong> While Portia’s trial speech
+                extols mercy as a divine, unforced virtue superior to earthly
+                power, the Venetian legal system ultimately weaponizes its legal
+                apparatus to strip Shylock of his wealth, identity, and faith.
+                Shakespeare highlights the hypocrisy of a society that preaches
+                Christian grace yet applies justice selectively to maintain
+                religious and socio-economic dominance.
+              </p>
+            </div>
+
+            <div id="prejudice">
+              <p class="section-heading1">Prejudice & Intolerance</p>
+              <p>
+                Venetian society is defined by systemic intolerance, xenophobia,
+                and strict insider-outsider dynamics. Shylock’s antagonism stems
+                directly from relentless antisemitic abuse by Christians like
+                Antonio, who routinely spit on and demean him. Shylock's famous
+                <strong> "Hath not a Jew eyes?"</strong> speech humanizes the
+                marginalized, arguing that his desire for revenge is learned
+                from Christian cruelty. However, prejudice is not exclusive to
+                Venice; even in Belmont, Portia displays casual racism toward
+                her non-European suitors. Shakespeare reveals how dominant
+                cultures define their identity by vilifying the "Other,"
+                exposing the deep hypocrisies within a society that claims moral
+                superiority.
+              </p>
+            </div>
+
+            <div id="greed">
+              <p class="section-heading1">Wealth, Greed & Value</p>
+              <p>
+                The play exposes a mercenary society where human relationships,
+                affection, and self-worth are tied to financial transaction.
+                Bassanio approaches his courtship of Portia as a financial
+                venture to clear his debts, describing her as a
+                <strong> "lady richly left."</strong> Even Jessica’s escape with
+                Lorenzo involves stealing her father’s ducats and heirlooms,
+                mixing romantic liberation with material plunder. While Belmont
+                presents an idyllic illusion of romantic harmony, its peace is
+                built entirely on inherited fortune and Venetian trade capital.
+                Shakespeare illustrates that in a capitalist world, love, duty,
+                and human devotion are inextricably bound up with economic
+                self-interest.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- QUOTES TAB -->
+        <div id="quotes" class="tab-content">
+          <div id="shylock-quotes">
+            <p class="section-heading1">Shylock Quotes</p>
+            <p>
+              <strong
+                >"Hath not a Jew eyes? Hath not a Jew hands, organs, dimensions,
+                senses, affections, passions?"</strong
+              >
+              — Shylock (Act 3, Scene 1)
+            </p>
+            <p>
+              <strong
+                >"If you prick us, do we not bleed? If you tickle us, do we not
+                laugh? If you poison us, do we not die? And if you wrong us,
+                shall we not revenge?"</strong
+              >
+              — Shylock (Act 3, Scene 1)
+            </p>
+            <p>
+              <strong
+                >"I will buy with you, sell with you, talk with you, walk with
+                you, and so following; but I will not eat with you, drink with
+                you, nor pray with you."</strong
+              >
+              — Shylock (Act 1, Scene 3)
+            </p>
+            <p>
+              <strong
+                >"I am as dusty to give custom as a stray dog... I'll have my
+                bond."</strong
+              >
+              — Shylock (Act 3, Scene 3)
+            </p>
+          </div>
+
+          <div id="portia-quotes">
+            <p class="section-heading1">Portia Quotes</p>
+            <p>
+              <strong
+                >"The quality of mercy is not strained. It droppeth as the
+                gentle rain from heaven upon the place beneath."</strong
+              >
+              — Portia (Act 4, Scene 1)
+            </p>
+            <p>
+              <strong
+                >"It is an attribute to God himself, and earthly power doth then
+                show likest God's when mercy seasons justice."</strong
+              >
+              — Portia (Act 4, Scene 1)
+            </p>
+            <p>
+              <strong
+                >"All that glisters is not gold; often have you heard that
+                told."</strong
+              >
+              — Inscription on Gold Casket / Read by Portia (Act 2, Scene 7)
+            </p>
+          </div>
+
+          <div id="antonio-quotes">
+            <p class="section-heading1">Antonio & Venetian Society Quotes</p>
+            <p>
+              <strong>"In sooth, I know not why I am so sad."</strong> — Antonio
+              (Act 1, Scene 1)
+            </p>
+            <p>
+              <strong
+                >"I am as like to call thee so again, to spit on thee again, to
+                spurn thee too."</strong
+              >
+              — Antonio to Shylock (Act 1, Scene 3)
+            </p>
+            <p>
+              <strong>"The devil can cite Scripture for his purpose."</strong> —
+              Antonio (Act 1, Scene 3)
+            </p>
+            <p>
+              <strong
+                >"I am a tainted wether of the flock, meetest for
+                death."</strong
+              >
+              — Antonio (Act 4, Scene 1)
+            </p>
+          </div>
+        </div>
+
+        <!-- QUIZ TAB -->
+        <div id="quiz" class="tab-content">
+          <!-- Text Pair Selection Header -->
+          <div class="quiz-select-container">
+            <label for="text-pair-select"
+              ><strong>Select Your Set Texts:</strong></label
+            >
+            <select id="text-pair-select" class="quiz-dropdown">
+              <option value="macbeth-carol">Macbeth & A Christmas Carol</option>
+              <option value="macbeth-pride">
+                Macbeth & Pride and Prejudice
+              </option>
+              <option value="merchant-pride">
+                Merchant of Venice & Pride and Prejudice
+              </option>
+              <option value="merchant-carol">
+                Merchant of Venice & A Christmas Carol
+              </option>
+            </select>
+            <button id="start-btn" class="start-btn" onclick="startGame()">
+              Start Game
+            </button>
+          </div>
+
+          <!-- Main Quiz Card (Hidden by default) -->
+          <div id="quiz-card" class="quiz-card hidden">
+            <div class="quiz-header">
+              <div id="character-avatar" class="avatar neutral"></div>
+              <div class="quiz-meta">
+                <div id="timer-display">
+                  ⏱️ Time Left: <span id="time-left">10</span>s
+                </div>
+                <div id="score-display">
+                  ⭐ Score: <span id="score">0</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="question-text" class="question-text"></div>
+            <div id="options-container" class="options-container"></div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <script src="script.js"></script>
