@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A Christmas Carol Revision | StudyCool</title>
+
+    <!-- Google Fonts & Stylesheet -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="macbeth.html">Macbeth</a></li>
+        <li><a href="christmas-carol.html">A Christmas Carol</a></li>
+        <li><a href="pride-pred.html">Pride and Prejudice</a></li>
+        <li><a href="merchant.html">Merchant of Venice</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+
+      </ul>
+    </nav>
+
+<!-- Text Pair Selection Header -->
+<div class="quiz-select-container">
+  <label for="text-pair-select"><strong>Select Your Set Texts:</strong></label>
+  <select id="text-pair-select" class="quiz-dropdown">
+    <option value="macbeth-carol">Macbeth & A Christmas Carol</option>
+    <option value="macbeth-pride">Macbeth & Pride and Prejudice</option>
+    <option value="merchant-pride">Merchant of Venice & Pride and Prejudice</option>
+    <option value="merchant-carol">Merchant of Venice & A Christmas Carol</option>
+  </select>
+  <button id="start-btn" class="start-btn" onclick="startGame()">Start Game</button>
+</div>
+
+<!-- Main Quiz Card (Hidden by default) -->
+<div id="quiz-card" class="quiz-card hidden">
+  <div class="quiz-header">
+    <div id="character-avatar" class="avatar neutral"></div>
+    <div class="quiz-meta">
+      <div id="timer-display">⏱️ Time Left: <span id="time-left">10</span>s</div>
+      <div id="score-display">⭐ Score: <span id="score">0</span></div>
+    </div>
+  </div>
+
+  <div id="question-text" class="question-text"></div>
+  <div id="options-container" class="options-container"></div>
+</div>
+
+
+        </div>
+      </container>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
+
